@@ -54,6 +54,6 @@ export class LocaleInitializerService {
 export function LocaleInitializerFactory(service: LocaleInitializerService) {
   return () => {
     console.log("initialize")
-    service.initialize();
+    return service.initialize();
   }
 }

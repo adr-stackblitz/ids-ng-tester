@@ -1,0 +1,31 @@
+<div class="row top-padding">
+  <div class="twelve columns">
+    <div class="flex-toolbar">
+      <button soho-button="tertiary" (click)="onToday()">Today</button>
+      <button soho-button="icon" icon="caret-left" (click)="onPrev()"></button>
+      <button soho-button="icon" icon="caret-right" (click)="onNext()"></button>
+      <div class="field">
+        <label for="jump-date" class="label audible">Jump to Date</label>
+        <input soho-datepicker id="jump-date" name="jump-date" dateFormat="MM/dd/yyyy" placeholder="MM/dd/yyyy" [(ngModel)]="jumpDate" (change)="onJumpToDate()" />
+      </div>
+      <button soho-button="secondary" (click)="onToggleView()">{{ viewMode === 'week' ? 'Week' : 'Work Week' }}</button>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="twelve columns narrow-container">
+    <div
+      soho-week-view
+      [startDate]="startDate"
+      [endDate]="endDate"
+      [startHour]="startHour"
+      [endHour]="endHour"
+      [events]="events"
+      [eventTypes]="eventTypes"
+      [showAllDay]="true"
+      [showTimeLine]="true"
+      [hideToolbar]="true"
+      (eventClick)="onEventClick($event)">
+    </div>
+  </div>
+</div>
